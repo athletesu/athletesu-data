@@ -202,8 +202,10 @@ var POSRX={QB:/quarterback/,RB:/running back/,WR:/wide receiver|receivers/,TE:/t
 var OFFG={QB:1,RB:1,WR:1,TE:1,OL:1};
 function okUrl(v){v=String(v||"").trim();if(!v||v==="-")return"";if(/^https?:\/\//i.test(v))return v;if(/^(www\.)?[a-z0-9-]+\.[a-z]{2,}\//i.test(v))return"https://"+v;return""}
 function okEm(v){v=String(v||"").trim();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?v:""}
-function coachPanel(t,gs){
-  var head='<div class="coaches"><h4>Contact '+esc(t.n)+'\'s coaches</h4>';
+function coachPanel(t,gs,left){
+  left=left||[];var grad=ME.grad||"2027";
+  var gsel='<select data-grad="1" style="margin-left:8px;padding:3px 6px;font-size:12px">'+["2027","2028","2029","2030","Transfer"].map(function(y){return'<option'+(y===grad?' selected':'')+'>'+y+'</option>'}).join("")+'</select>';
+  var head='<div class="coaches"><h4 style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px"><span>Contact '+esc(t.n)+'\'s coaches</span><span style="text-transform:none;letter-spacing:0">Your class'+gsel+'</span></h4>';
   if(BBSTATE<2&&BBSTATE!==3)return head+'<div class="pl">Loading coach contacts…</div></div>';
   var idx=BBMAP[t.n];
   if(BBSTATE===3||idx==null)return head+'<div class="pl">This staff isn\'t in the Big Board yet. <a style="color:var(--blue)" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(t.n+" football coaching staff directory")+'">Find their staff directory ↗</a></div></div>';
@@ -222,7 +224,12 @@ function coachPanel(t,gs){
   pick("Head coach",function(x){return /(^|[^a-z])head coach/.test(x)&&!/(assistant|associate) head coach/.test(x)},1);
   var L=function(u,t){u=okUrl(u);return u?'<a target="_blank" rel="noopener" href="'+esc(u)+'">'+t+' ↗</a>':""};
   var sl=[L(sr[16],"Team X"),L(sr[17],"Team Instagram"),L(sr[14],"Team site"),L(sr[15],"Recruiting questionnaire")].join("");
-  function card(c){var l=[];
+  function lastName(n){var p=String(n).replace(/,/g," ").split(/\s+/).filter(Boolean);while(p.length>1&&/^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(p[p.length-1]))p.pop();return p[p.length-1]||n}
+  function dmFor(c){var tl=(c.t||"").toLowerCase(),g=pg.filter(function(x){return POSRX[x].test(tl)})[0]||pg[0]||"";
+    var who=left.filter(function(p){return p.g===g})[0]||left[0];var pos=LONG[g]||"player";
+    var cls=grad==="Transfer"?"transfer":grad;
+    return "Hey Coach "+lastName(c.n)+", "+(who?"I saw that "+who.f+" "+who.l+" just entered the portal, was wondering if you were looking for a "+cls+" "+pos:"was wondering if you were looking for a "+cls+" "+pos);}
+  function card(c){var l=['<button type="button" data-copytext="'+esc(dmFor(c))+'" title="'+esc(dmFor(c))+'">Copy DM</button>'];
     if(c.x)l.push('<a target="_blank" rel="noopener" href="'+esc(c.x)+'">X ↗</a>');
     if(c.ig)l.push('<a target="_blank" rel="noopener" href="'+esc(c.ig)+'">Instagram ↗</a>');
     if(c.em.length){l.push('<a href="mailto:'+esc(c.em[0])+'">Email</a>');l.push('<button type="button" data-copytext="'+esc(c.em.join(", "))+'">Copy email</button>');}
@@ -335,7 +342,7 @@ function detail(t){
   return'<div class="cols"><div class="box"><h4>Left this cycle ('+left.length+')</h4>'+(left.length?left.map(function(p){return pl(p,1)}).join(""):'<div class="pl">Nobody yet at '+(S.pos.length>1?'these positions':'this position')+'.</div>')+'</div>'+
     '<div class="box"><h4>Signed from the portal ('+came.length+')</h4>'+(came.length?came.map(function(p){return pl(p,0)}).join(""):'<div class="pl">Nobody yet.</div>')+'</div></div>'+
     '<p style="margin:12px 0 0">Last cycle, '+esc(t.n)+' lost <b>'+v.last+'</b> '+posName+' to the portal and signed <b>'+v.lastIn+'</b>.</p>'+
-    (CLIENT?coachPanel(t,S.pos.length?S.pos:(g?[g]:[])):
+    (CLIENT?coachPanel(t,S.pos.length?S.pos:(g?[g]:[]),left):
     '<div class="email"><h4 style="margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Email the '+COACH[g]+' coach, not the head coach</h4>'+
     '<pre data-s="'+esc(e.s)+'">Subject: '+esc(e.s)+'\n\n'+esc(e.b)+'</pre>'+
     '<button class="sbtn" type="button" data-copy="1">Copy email</button><a class="sbtn ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q='+gq+'">Find the '+COACH[g]+' coach ↗</a></div>');
@@ -376,7 +383,9 @@ $("ct-sort").addEventListener("change",function(e){S.sort=e.target.value;renderB
 $("ct-only").addEventListener("change",function(e){S.only=e.target.checked;S.shown=15;renderBoard();});
 $("ct-more").addEventListener("click",function(){S.shown+=25;renderBoard();});
 $("ct-fmore").addEventListener("click",function(){S.fshown+=30;renderFeed();});
+$("ct-list").addEventListener("change",function(e){var sg=e.target.closest("[data-grad]");if(!sg)return;ME.grad=sg.value;save();refreshOpen();});
 $("ct-list").addEventListener("click",function(e){
+  if(e.target.closest("select"))return;
   var ct=e.target.closest("[data-copytext]");
   if(ct){var tx=ct.getAttribute("data-copytext"),old=ct.textContent;var ok=function(){ct.textContent="Copied ✓";setTimeout(function(){ct.textContent=old},1400)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,function(){});return;}
