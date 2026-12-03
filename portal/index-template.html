@@ -96,6 +96,18 @@ html,body{margin:0!important;padding:0!important;background:#000!important}
 .ct .stars,.ct .feed .who .stars{color:#f0c060;font-size:12px;letter-spacing:1px}
 .ct .more{display:block;width:100%;margin:10px 0 0;background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer}
 .ct .empty{padding:26px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+.ct .coaches{margin-top:14px;background:var(--panel2);border-radius:10px;padding:12px}
+.ct .coaches h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ct .coaches h5{margin:12px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.ct .coach{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #1d232a}
+.ct .coach:first-of-type{border-top:0}
+.ct .coach .cn{font-weight:800;font-size:14px;color:#fff}
+.ct .coach .ctl{font-size:12px;color:var(--muted)}
+.ct .coach .cl{display:flex;gap:6px;flex-wrap:wrap}
+.ct .coach .cl a,.ct .coach .cl button{display:inline-flex;align-items:center;gap:5px;background:#0a0d10;border:1px solid var(--line);color:var(--soft)!important;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;text-decoration:none!important;cursor:pointer}
+.ct .coach .cl a:hover,.ct .coach .cl button:hover{border-color:var(--blue);color:#fff!important}
+.ct .schoollinks{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.ct .schoollinks a{font-size:12px;font-weight:700;color:var(--blue)!important;text-decoration:none!important;border:1px solid rgba(124,197,232,.35);border-radius:8px;padding:5px 9px}
 .ct .credit{font-size:12px;color:#6b7782;margin-top:26px;line-height:1.6}
 @media (max-width:760px){
   .ct .stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
@@ -187,7 +199,59 @@ html,body{margin:0!important;padding:0!important;background:#000!important}
 
 <script>
 (function(){
-var D=__DATA__, DATA_URL="__DATA_URL__";
+var D=__DATA__, DATA_URL="__DATA_URL__", CLIENT=__CLIENT__;
+var BB=null,BBMAP={},BBSTATE=0;
+var BBSP={"Air Force":"air force academy","App State":"appalachian state","Army":"military academy","BYU":"brigham young","LSU":"louisiana state","Ole Miss":"mississippi","NC State":"north carolina state","Miami (OH)":"miami","California":"berkeley","Colorado":"boulder","Illinois":"urbana champaign","North Carolina":"chapel hill","Louisiana":"lafayette","Massachusetts":"amherst","Nevada":"reno","Hawai'i":"manoa","Buffalo":"buffalo","Charlotte":"charlotte","Chattanooga":"chattanooga","Fresno State":"fresno","Sacramento State":"sacramento","San José State":"san jose state","Navy":"naval academy","Cal Poly":"polytechnic san luis obispo","CSU Pueblo":"pueblo","IU Pennsylvania":"indiana pennsylvania","SE Louisiana":"southeastern louisiana","Minnesota St Moorhead":"moorhead","Missouri S&T":"science and technology","Idaho":"idaho","SMU":"southern methodist","TCU":"texas christian","UAB":"alabama birmingham","UAlbany":"albany","UC Davis":"davis","UCF":"central florida","UConn":"connecticut","UL Monroe":"monroe","UNC Pembroke":"pembroke","UNLV":"las vegas","USC":"southern california","UTEP":"el paso","UT Martin":"martin","UT Permian Basin":"permian basin","UT Rio Grande Valley":"rio grande valley","UTSA":"san antonio","UVA Wise":"wise","St. Augustine's":"augustine","St. Thomas (MN)":"thomas","Limestone":"limestone"};
+function bbNorm(x){return String(x).toLowerCase().replace(/&/g," and ").replace(/[\u2019\u2018'.,()\-\u2013\u2014\/]/g," ").replace(/\b(the|university|college|of|at|main campus)\b/g," ").replace(/\s+/g," ").trim()}
+function bbMatch(){
+  var byK={},LVB={FBS:"FBS",FCS:"FCS",D2:"DII",D3:"DIII"};BBMAP={};
+  BB.s.forEach(function(r,i){var k=bbNorm(r[1]);(byK[k]=byK[k]||[]).push(i)});
+  Object.keys(TEAMS).forEach(function(n){var t=TEAMS[n],lv=LVB[t.lv];
+    var core=BBSP[n]||bbNorm(n.replace(/\s*\([^)]*\)/,"").replace(/\bSt\b\.?/,"State"));
+    var c=byK[core]; if(c&&c.length>1){var f=c.filter(function(i){return BB.s[i][3]===t.st});if(f.length)c=f;}
+    if(c&&c.length===1){BBMAP[n]=c[0];return;}
+    if(!t.st)return;
+    var toks=core.split(" ").filter(Boolean),best=-1,bs=0;
+    BB.s.forEach(function(r,i){if(r[3]!==t.st||r[0]!==lv)return;var k=" "+bbNorm(r[1])+" ";var sc=toks.filter(function(x){return k.indexOf(" "+x)>=0}).length/toks.length-k.length/1000;if(sc>bs){bs=sc;best=i}});
+    if(best>=0&&bs>0.9)BBMAP[n]=best;});
+  BB.by={};BB.c.forEach(function(c){(BB.by[c[0]]=BB.by[c[0]]||[]).push(c)});
+}
+function loadBB(){
+  if(BBSTATE)return;BBSTATE=1;
+  fetch("/big-board",{cache:"force-cache"}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/DATA_B64\s*=\s*["'`]([^"'`]+)["'`]/);if(!m)throw 0;
+    var b=atob(m[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }).then(function(j){BB=JSON.parse(j);BBSTATE=2;if(Object.keys(TEAMS).length)bbMatch();refreshOpen();}).catch(function(){BBSTATE=3;refreshOpen();});
+}
+function refreshOpen(){Array.prototype.forEach.call(document.querySelectorAll(".ct .item.open"),function(it){it.querySelector(".more-info").innerHTML=detail(TEAMS[it.getAttribute("data-t")])})}
+var POSRX={QB:/quarterback/,RB:/running back/,WR:/wide receiver|receivers/,TE:/tight end/,OL:/offensive line|offensive tackle|o-line/,DL:/defensive line|defensive tackle|defensive end|interior/,EDGE:/outside linebacker|defensive end|edge|rush/,LB:/linebacker/,CB:/cornerback|defensive back|secondary|nickel/,S:/safet|defensive back|secondary/,ST:/special teams|kicker|punter|snapper/};
+var OFFG={QB:1,RB:1,WR:1,TE:1,OL:1};
+function coachPanel(t,gs){
+  var head='<div class="coaches"><h4>Contact '+esc(t.n)+'\'s coaches</h4>';
+  if(BBSTATE<2&&BBSTATE!==3)return head+'<div class="pl">Loading coach contacts…</div></div>';
+  var idx=BBMAP[t.n];
+  if(BBSTATE===3||idx==null)return head+'<div class="pl">This staff isn\'t in the Big Board yet. <a style="color:var(--blue)" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(t.n+" football coaching staff directory")+'">Find their staff directory ↗</a></div></div>';
+  var sr=BB.s[idx],rows=BB.by[idx]||[],by={},list=[];
+  rows.forEach(function(c){var k=c[1];if(!by[k]){by[k]={n:c[1],t:"",em:[],x:"",ig:""};list.push(by[k]);}var o=by[k];
+    if(c[2]&&!/second email/i.test(c[2])&&!o.t)o.t=c[2];if(c[3]&&o.em.indexOf(c[3])<0)o.em.push(c[3]);if(c[4]&&!o.x)o.x=c[4];if(c[5]&&!o.ig)o.ig=c[5];});
+  var used={},secs=[];
+  function pick(label,fn,max){var r=list.filter(function(c){return !used[c.n]&&fn((c.t||"").toLowerCase())}).slice(0,max||9);r.forEach(function(c){used[c.n]=1});if(r.length)secs.push([label,r]);}
+  var pg=gs.filter(function(g){return POSRX[g]});
+  if(pg.length)pick(pg.length===1?lbl(pg[0])+" coach":"Position coaches",function(x){return pg.some(function(g){return POSRX[g].test(x)})});
+  var off=pg.some(function(g){return OFFG[g]}),def=pg.some(function(g){return !OFFG[g]&&g!=="ST"});
+  pick("Coordinator",function(x){return (off&&/offensive coordinator|\(offense\)/.test(x))||(def&&/defensive coordinator|\(defense\)/.test(x))||(!pg.length&&/coordinator/.test(x)&&!/recruit/.test(x))},3);
+  pick("Recruiting staff",function(x){return /recruit|player personnel|scouting|general manager/.test(x)},4);
+  pick("Head coach",function(x){return /(^|[^a-z])head coach/.test(x)&&!/(assistant|associate) head coach/.test(x)},1);
+  var sl=[sr[16]&&'<a target="_blank" rel="noopener" href="'+esc(sr[16])+'">Team X ↗</a>',sr[17]&&'<a target="_blank" rel="noopener" href="'+esc(sr[17])+'">Team Instagram ↗</a>',sr[14]&&'<a target="_blank" rel="noopener" href="'+esc(sr[14])+'">Team site ↗</a>',sr[15]&&'<a target="_blank" rel="noopener" href="'+esc(sr[15])+'">Recruiting questionnaire ↗</a>'].filter(Boolean).join("");
+  function card(c){var l=[];
+    if(c.x)l.push('<a target="_blank" rel="noopener" href="'+esc(c.x)+'">X ↗</a>');
+    if(c.ig)l.push('<a target="_blank" rel="noopener" href="'+esc(c.ig)+'">Instagram ↗</a>');
+    if(c.em.length){l.push('<a href="mailto:'+esc(c.em[0])+'">Email</a>');l.push('<button type="button" data-copytext="'+esc(c.em.join(", "))+'">Copy email</button>');}
+    return'<div class="coach"><div><div class="cn">'+esc(c.n)+'</div><div class="ctl">'+esc(c.t||"Staff")+'</div></div><div class="cl">'+(l.join("")||'<span class="ctl">No contact info listed</span>')+'</div></div>';}
+  var note=pg.length&&(!secs.length||secs[0][0]==="Coordinator"||secs[0][0]==="Recruiting staff"||secs[0][0]==="Head coach")?'<div class="pl" style="color:var(--muted)">No '+esc(pg.map(lbl).join(" / "))+' coach listed. Start with the coordinator or recruiting staff.</div>':'';
+  return head+(sl?'<div class="schoollinks">'+sl+'</div>':'')+note+secs.map(function(s){return'<h5>'+esc(s[0])+'</h5>'+s[1].map(card).join("")}).join("")+'</div>';
+}
 var LV={fbs:"FBS",fcs:"FCS",ii:"D2",iii:"D3"};
 var HP=["QB","RB","WR","TE","OT","IOL","DL","EDGE","LB","CB","S","K","P","LS","ATH"];
 var GMAP={QB:"QB",RB:"RB",WR:"WR",TE:"TE",OT:"OL",IOL:"OL",OL:"OL",DL:"DL",EDGE:"EDGE",LB:"LB",CB:"CB",S:"S",K:"ST",P:"ST",LS:"ST",ATH:"ATH","K/P/LS":"ST"};
@@ -293,9 +357,10 @@ function detail(t){
   return'<div class="cols"><div class="box"><h4>Left this cycle ('+left.length+')</h4>'+(left.length?left.map(function(p){return pl(p,1)}).join(""):'<div class="pl">Nobody yet at '+(S.pos.length>1?'these positions':'this position')+'.</div>')+'</div>'+
     '<div class="box"><h4>Signed from the portal ('+came.length+')</h4>'+(came.length?came.map(function(p){return pl(p,0)}).join(""):'<div class="pl">Nobody yet.</div>')+'</div></div>'+
     '<p style="margin:12px 0 0">Last cycle, '+esc(t.n)+' lost <b>'+v.last+'</b> '+posName+' to the portal and signed <b>'+v.lastIn+'</b>.</p>'+
+    (CLIENT?coachPanel(t,S.pos.length?S.pos:(g?[g]:[])):
     '<div class="email"><h4 style="margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Email the '+COACH[g]+' coach, not the head coach</h4>'+
     '<pre data-s="'+esc(e.s)+'">Subject: '+esc(e.s)+'\n\n'+esc(e.b)+'</pre>'+
-    '<button class="sbtn" type="button" data-copy="1">Copy email</button><a class="sbtn ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q='+gq+'">Find the '+COACH[g]+' coach ↗</a></div>';
+    '<button class="sbtn" type="button" data-copy="1">Copy email</button><a class="sbtn ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q='+gq+'">Find the '+COACH[g]+' coach ↗</a></div>');
 }
 function renderBoard(){
   var r=boardRows(),n=Math.min(S.shown,r.length);
@@ -334,6 +399,9 @@ $("ct-only").addEventListener("change",function(e){S.only=e.target.checked;S.sho
 $("ct-more").addEventListener("click",function(){S.shown+=25;renderBoard();});
 $("ct-fmore").addEventListener("click",function(){S.fshown+=30;renderFeed();});
 $("ct-list").addEventListener("click",function(e){
+  var ct=e.target.closest("[data-copytext]");
+  if(ct){var tx=ct.getAttribute("data-copytext"),old=ct.textContent;var ok=function(){ct.textContent="Copied ✓";setTimeout(function(){ct.textContent=old},1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,function(){});return;}
   var c=e.target.closest("[data-copy]");
   if(c){var pre=c.parentNode.querySelector("pre"),txt=pre.textContent;
     var done=function(){c.textContent="Copied ✓";setTimeout(function(){c.textContent="Copy email"},1600)};
@@ -350,7 +418,8 @@ Array.prototype.forEach.call(document.querySelectorAll("#ct-me input"),function(
   inp.addEventListener("input",function(){ME[k]=inp.value.trim();save();
     Array.prototype.forEach.call(document.querySelectorAll(".ct .item.open"),function(it){it.querySelector(".more-info").innerHTML=detail(TEAMS[it.getAttribute("data-t")])});});});
 
-function start(){build();meta();renderWindow();renderAll();}
+function start(){build();if(BB)bbMatch();meta();renderWindow();renderAll();}
+if(CLIENT)loadBB();
 if(D)start(); else {$("ct-list").innerHTML='<div class="empty">Loading today\'s portal data…</div>';}
 if(DATA_URL&&DATA_URL.indexOf("__")!==0){fetch(DATA_URL+(DATA_URL.indexOf("?")<0?"?":"&")+"v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.T&&j.P&&(!D||new Date(j.pulled)>new Date(D.pulled))){D=j;start();}}).catch(function(){});}
 })();
