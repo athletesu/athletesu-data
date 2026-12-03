@@ -227,6 +227,8 @@ function loadBB(){
 function refreshOpen(){Array.prototype.forEach.call(document.querySelectorAll(".ct .item.open"),function(it){it.querySelector(".more-info").innerHTML=detail(TEAMS[it.getAttribute("data-t")])})}
 var POSRX={QB:/quarterback/,RB:/running back/,WR:/wide receiver|receivers/,TE:/tight end/,OL:/offensive line|offensive tackle|o-line/,DL:/defensive line|defensive tackle|defensive end|interior/,EDGE:/outside linebacker|defensive end|edge|rush/,LB:/linebacker/,CB:/cornerback|defensive back|secondary|nickel/,S:/safet|defensive back|secondary/,ST:/special teams|kicker|punter|snapper/};
 var OFFG={QB:1,RB:1,WR:1,TE:1,OL:1};
+function okUrl(v){v=String(v||"").trim();if(!v||v==="-")return"";if(/^https?:\/\//i.test(v))return v;if(/^(www\.)?[a-z0-9-]+\.[a-z]{2,}\//i.test(v))return"https://"+v;return""}
+function okEm(v){v=String(v||"").trim();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?v:""}
 function coachPanel(t,gs){
   var head='<div class="coaches"><h4>Contact '+esc(t.n)+'\'s coaches</h4>';
   if(BBSTATE<2&&BBSTATE!==3)return head+'<div class="pl">Loading coach contacts…</div></div>';
@@ -234,7 +236,7 @@ function coachPanel(t,gs){
   if(BBSTATE===3||idx==null)return head+'<div class="pl">This staff isn\'t in the Big Board yet. <a style="color:var(--blue)" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(t.n+" football coaching staff directory")+'">Find their staff directory ↗</a></div></div>';
   var sr=BB.s[idx],rows=BB.by[idx]||[],by={},list=[];
   rows.forEach(function(c){var k=c[1];if(!by[k]){by[k]={n:c[1],t:"",em:[],x:"",ig:""};list.push(by[k]);}var o=by[k];
-    if(c[2]&&!/second email/i.test(c[2])&&!o.t)o.t=c[2];if(c[3]&&o.em.indexOf(c[3])<0)o.em.push(c[3]);if(c[4]&&!o.x)o.x=c[4];if(c[5]&&!o.ig)o.ig=c[5];});
+    if(c[2]&&!/second email/i.test(c[2])&&!o.t)o.t=c[2];var em=okEm(c[3]);if(em&&o.em.indexOf(em)<0)o.em.push(em);if(!o.x)o.x=okUrl(c[4]);if(!o.ig)o.ig=okUrl(c[5]);});
   var used={},secs=[];
   function pick(label,fn,max){var r=list.filter(function(c){return !used[c.n]&&fn((c.t||"").toLowerCase())}).slice(0,max||9);r.forEach(function(c){used[c.n]=1});if(r.length)secs.push([label,r]);}
   var pg=gs.filter(function(g){return POSRX[g]});
@@ -245,7 +247,8 @@ function coachPanel(t,gs){
   list.sort(function(a,b){var x=(a.t||"").toLowerCase(),y=(b.t||"").toLowerCase();return (nga(y)?1:0)-(nga(x)?1:0)});
   pick("Recruiting staff",function(x){return /recruit|player personnel|scouting|general manager/.test(x)},4);
   pick("Head coach",function(x){return /(^|[^a-z])head coach/.test(x)&&!/(assistant|associate) head coach/.test(x)},1);
-  var sl=[sr[16]&&'<a target="_blank" rel="noopener" href="'+esc(sr[16])+'">Team X ↗</a>',sr[17]&&'<a target="_blank" rel="noopener" href="'+esc(sr[17])+'">Team Instagram ↗</a>',sr[14]&&'<a target="_blank" rel="noopener" href="'+esc(sr[14])+'">Team site ↗</a>',sr[15]&&'<a target="_blank" rel="noopener" href="'+esc(sr[15])+'">Recruiting questionnaire ↗</a>'].filter(Boolean).join("");
+  var L=function(u,t){u=okUrl(u);return u?'<a target="_blank" rel="noopener" href="'+esc(u)+'">'+t+' ↗</a>':""};
+  var sl=[L(sr[16],"Team X"),L(sr[17],"Team Instagram"),L(sr[14],"Team site"),L(sr[15],"Recruiting questionnaire")].join("");
   function card(c){var l=[];
     if(c.x)l.push('<a target="_blank" rel="noopener" href="'+esc(c.x)+'">X ↗</a>');
     if(c.ig)l.push('<a target="_blank" rel="noopener" href="'+esc(c.ig)+'">Instagram ↗</a>');
