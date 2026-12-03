@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Empty Chair Tracker data + page.
+"""Build Portal Tracker data + page.
 
 Usage: build.py <raw_dir> <out_dir> [logo_html_file]
 raw_dir holds teams.json, p27.json (current cycle), p26.json (last cycle) from CFBD.
