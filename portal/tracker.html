@@ -1,0 +1,344 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0!important;padding:0!important;background:#000!important}
+.ct,.ct *{box-sizing:border-box}
+.ct{--bg:#000;--panel:#0e1114;--panel2:#141920;--line:#1f252b;--fg:#fff;--muted:#93a1ad;--soft:#c9d3da;--blue:#7CC5E8;--ink:#04121a;--open:#2fb37a;--warm:#d8893a;
+  background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.5;min-height:100vh;padding:28px 16px 80px}
+.ct .wrap{max-width:980px;margin:0 auto}
+.ct .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ct .logo{height:28px;width:auto;display:block}
+.ct .meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+.ct .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--open);margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(47,179,122,.6);animation:ctp 2s infinite}
+@keyframes ctp{70%{box-shadow:0 0 0 7px rgba(47,179,122,0)}100%{box-shadow:0 0 0 0 rgba(47,179,122,0)}}
+.ct h1{font-size:clamp(32px,6vw,54px);line-height:1.04;letter-spacing:-.03em;margin:30px 0 12px;font-weight:800}
+.ct h1 .b{color:var(--blue)}
+.ct h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:34px 0 4px}
+.ct .h2sub{font-size:14px;color:var(--muted);margin:0 0 12px}
+.ct .lede{font-size:17px;color:var(--soft);max-width:680px;margin:0 0 10px}
+.ct .how{font-size:14px;color:var(--muted);max-width:680px;margin:0}
+.ct .how b{color:var(--fg)}
+.ct .window{margin:22px 0 0;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ct .window .big{font-size:26px;font-weight:800;color:var(--blue);line-height:1}
+.ct .window .txt{flex:1;min-width:220px;font-size:14px;color:var(--soft)}
+.ct .window .txt b{color:#fff}
+.ct .poslbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:24px 0 8px}
+.ct .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ct .chip{background:var(--panel);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.ct .chip.on{background:var(--blue);border-color:var(--blue);color:var(--ink)}
+.ct .chips.pos .chip{min-width:52px}
+.ct .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.ct .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ct .stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.ct .stat span{font-size:12px;color:var(--muted)}
+.ct .stat.g b{color:var(--open)}
+.ct .bar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#000 82%,rgba(0,0,0,0));padding:12px 0 14px}
+.ct .search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.ct .search svg{flex:none;opacity:.6}
+.ct .search input{flex:1;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:16px;padding:13px 0;min-width:0}
+.ct .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ct select{background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;font-weight:600;max-width:100%}
+.ct .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-weight:600;cursor:pointer}
+.ct .tog input{accent-color:var(--blue);width:16px;height:16px}
+.ct .status{font-size:12px;color:var(--muted);margin:2px 2px 8px}
+.ct .head,.ct .item .main{display:grid;grid-template-columns:1fr 90px 90px 110px 150px;gap:12px;align-items:center}
+.ct .head{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b7782;font-weight:700;padding:0 14px 8px}
+.ct .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
+.ct .item.hot{border-color:rgba(47,179,122,.45)}
+.ct .item .main{padding:12px 14px;cursor:pointer}
+.ct .nm{font-weight:800;font-size:15px;line-height:1.2}
+.ct .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.ct .num{font-size:12px;color:var(--muted)}
+.ct .num b{display:block;font-size:17px;color:var(--fg);line-height:1.2}
+.ct .num .lbl{display:none}
+.ct .tag{display:inline-block;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;line-height:1.2;text-align:center}
+.ct .tag.o{background:var(--open);color:#02150c}
+.ct .tag.w{background:rgba(216,137,58,.16);color:#f0b072;border:1px solid rgba(216,137,58,.4)}
+.ct .tag.m{background:#1b2128;color:var(--muted)}
+.ct .more-info{display:none;border-top:1px solid var(--line);padding:14px;font-size:13px;color:var(--soft)}
+.ct .item.open .more-info{display:block}
+.ct .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct .box{background:var(--panel2);border-radius:10px;padding:12px}
+.ct .box h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ct .pl{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #1d232a;font-size:13px}
+.ct .pl:first-of-type{border-top:0}
+.ct .pl span{color:var(--muted);text-align:right}
+.ct .email{margin-top:14px;background:var(--panel2);border-radius:10px;padding:12px}
+.ct .email pre{white-space:pre-wrap;font:inherit;font-size:14px;color:#fff;margin:6px 0 10px;background:#0a0d10;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ct .sbtn{display:inline-block;background:var(--blue);color:var(--ink)!important;font:inherit;font-size:13px;font-weight:800;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;text-decoration:none!important;margin:0 6px 6px 0}
+.ct .sbtn.ghost{background:transparent;border:1px solid var(--line);color:var(--soft)!important}
+.ct .me{margin:12px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ct .me summary{cursor:pointer;font-weight:800;font-size:14px}
+.ct .me summary span{color:var(--muted);font-weight:600}
+.ct .mef{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ct .mef label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.ct .mef input{display:block;width:100%;margin-top:4px;background:#0a0d10;border:1px solid var(--line);color:#fff;border-radius:8px;padding:9px 10px;font:inherit;font-size:14px}
+.ct .aumc{margin:30px 0;padding:26px 22px;text-align:center;border:1px solid rgba(124,197,232,.35);border-radius:16px;background:linear-gradient(180deg,#0d1a24 0%,#0b0e11 100%)}
+.ct .aumc h3{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.ct .aumc p{margin:0 auto 16px;max-width:560px;font-size:15px;line-height:1.55;color:var(--muted)}
+.ct .btn{display:inline-block;padding:14px 26px;border-radius:12px;background:var(--blue);color:var(--ink)!important;font-weight:800;font-size:15px;text-decoration:none!important}
+.ct .btn:hover{filter:brightness(1.08)}
+.ct .feed .fr{display:grid;grid-template-columns:1fr 60px 1fr 1fr 80px;gap:12px;align-items:center;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:14px}
+.ct .feed .fh{display:grid;grid-template-columns:1fr 60px 1fr 1fr 80px;gap:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b7782;font-weight:700;padding:0 14px 8px}
+.ct .feed .who b{display:block;font-weight:800}
+.ct .feed .who span,.ct .feed .dt{font-size:12px;color:var(--muted)}
+.ct .feed .pz{font-weight:800;color:var(--blue)}
+.ct .feed .to.c{color:var(--open);font-weight:700}
+.ct .feed .to.p{color:var(--muted)}
+.ct .stars,.ct .feed .who .stars{color:#f0c060;font-size:12px;letter-spacing:1px}
+.ct .more{display:block;width:100%;margin:10px 0 0;background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer}
+.ct .empty{padding:26px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+.ct .credit{font-size:12px;color:#6b7782;margin-top:26px;line-height:1.6}
+@media (max-width:760px){
+  .ct .stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .ct .stat{padding:10px}
+  .ct .stat b{font-size:22px}
+  .ct .head,.ct .feed .fh{display:none}
+  .ct .item .main{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"nm nm nm" "o i l" "t t t";row-gap:8px}
+  .ct .item .main .who{grid-area:nm}.ct .item .main .o{grid-area:o}.ct .item .main .i{grid-area:i}.ct .item .main .l{grid-area:l}.ct .item .main .tg{grid-area:t}
+  .ct .num .lbl{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  .ct .cols,.ct .mef{grid-template-columns:1fr}
+  .ct .feed .fr{grid-template-columns:1fr auto;grid-template-areas:"w p" "f t";row-gap:4px}
+  .ct .feed .fr .who{grid-area:w}.ct .feed .fr .pz{grid-area:p;text-align:right}.ct .feed .fr .fm{grid-area:f;font-size:12px;color:var(--muted)}.ct .feed .fr .to{grid-area:t;text-align:right;font-size:12px}.ct .feed .fr .dt{display:none}
+  .ct .bar{position:static}
+}
+</style>
+
+<div class="ct"><div class="wrap">
+  <div class="top"><span id="ct-logo-slot"></span><div class="meta"><span class="live"></span>Live · <span id="ct-upd"></span><br><span id="ct-n"></span> players in the 2027 portal</div></div>
+
+  <h1>The Empty Chair <span class="b">Tracker</span></h1>
+  <p class="lede">Every player who's entered the 2027 transfer portal, and every school that lost players at your position. FBS, FCS and D2. Updated daily.</p>
+  <p class="how"><b>How to use it:</b> pick your position. Schools with <b style="color:var(--open)">open chairs</b> lost more players than they've signed. Schools marked <b style="color:#f0b072">high turnover</b> lost a lot of players at your spot last cycle, so expect chairs there too. Open a school to see who left and copy a 3-line email to their position coach.</p>
+
+  <div class="window" id="ct-window"></div>
+
+  <div class="poslbl">Your position</div>
+  <div class="chips pos" id="ct-pos"></div>
+
+  <div class="stats" id="ct-stats"></div>
+
+  <details class="me" id="ct-me">
+    <summary>Your info for the coach email <span>· fill this once, every email fills itself in</span></summary>
+    <div class="mef">
+      <label>Your name<input data-k="name" placeholder="Jake Miller" autocomplete="name"></label>
+      <label>Grad year<input data-k="grad" placeholder="2028" inputmode="numeric"></label>
+      <label>Height / weight<input data-k="hw" placeholder="6'1, 215"></label>
+      <label>One stat<input data-k="stat" placeholder="94 tackles, 4.6 40"></label>
+      <label>Film link<input data-k="film" placeholder="hudl.com/..." inputmode="url"></label>
+      <label>High school / state<input data-k="hs" placeholder="Mineral Point HS (WI)"></label>
+    </div>
+  </details>
+
+  <section>
+  <h2>Where the chairs are</h2>
+  <p class="h2sub" id="ct-board-sub"></p>
+  <div class="bar">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="ct-q" type="search" placeholder="Search a school, conference or state" autocomplete="off"></label>
+    <div class="row2" id="ct-lv"></div>
+    <div class="row2">
+      <select id="ct-reg"><option value="">All regions</option></select>
+      <select id="ct-conf"><option value="">All conferences</option></select>
+      <select id="ct-sort">
+        <option value="open">Sort: Most open chairs</option>
+        <option value="last">Sort: Most turnover last cycle</option>
+        <option value="az">Sort: A–Z</option>
+      </select>
+      <label class="tog"><input type="checkbox" id="ct-only"> Open chairs only</label>
+    </div>
+  </div>
+  <p class="status" id="ct-status"></p>
+  <div class="head"><div>School</div><div>Lost</div><div>Signed</div><div>Last cycle</div><div>Chairs</div></div>
+  <div id="ct-list"></div>
+  <button class="more" id="ct-more" type="button">Show more schools</button>
+  </section>
+
+  <div class="aumc">
+    <h3>Found your chairs. Now get your name in front of those coaches.</h3>
+    <p>An email gets you on the list. We get you on the board: film that gets watched, coaches who follow you back, and calls that turn into offers. We work with about 25 players per class.</p>
+    <a class="btn" href="https://www.athletes-university.com/start?utm_source=portal-tracker&amp;utm_medium=lead-magnet&amp;utm_campaign=portal-tracker&amp;utm_content=mid-cta">See if you qualify</a>
+  </div>
+
+  <h2>Who's in the portal</h2>
+  <p class="h2sub">Newest first. Uses the same position and level filters as above.</p>
+  <div class="feed">
+    <div class="fh"><div>Player</div><div>Pos</div><div>From</div><div>Status</div><div>Entered</div></div>
+    <div id="ct-feed"></div>
+  </div>
+  <button class="more" id="ct-fmore" type="button">Show more players</button>
+
+  <div class="aumc">
+    <h3>Coaches fill chairs with names they already know.</h3>
+    <p>Our 1:1 program is for players with varsity film who want to be one of those names before the window opens. New spots open as current players commit.</p>
+    <a class="btn" href="https://www.athletes-university.com/start?utm_source=portal-tracker&amp;utm_medium=lead-magnet&amp;utm_campaign=portal-tracker&amp;utm_content=bottom-cta">See if you qualify</a>
+  </div>
+
+  <p class="credit">Portal data from CollegeFootballData.com, refreshed daily. FBS and FCS coverage is close to complete. D2 coverage is partial, so a D2 school with no entries may still have openings. D3 and NAIA aren't tracked. "Signed" counts portal players who committed to that school. It doesn't include high school signees. "Last cycle" is how many players at your position left that school in the 2026 portal. Not official NCAA data.</p>
+</div></div>
+
+<script>
+(function(){
+var D=null, DATA_URL="https://raw.githubusercontent.com/athletesu/athletesu-data/main/portal/data.json";
+var LV={fbs:"FBS",fcs:"FCS",ii:"D2",iii:"D3"};
+var HP=["QB","RB","WR","TE","OT","IOL","DL","EDGE","LB","CB","S","K","P","LS","ATH"];
+var GMAP={QB:"QB",RB:"RB",WR:"WR",TE:"TE",OT:"OL",IOL:"OL",OL:"OL",DL:"DL",EDGE:"EDGE",LB:"LB",CB:"CB",S:"S",K:"ST",P:"ST",LS:"ST",ATH:"ATH","K/P/LS":"ST"};
+var GROUPS=[["","All"],["QB","QB"],["RB","RB"],["WR","WR"],["TE","TE"],["OL","OL"],["DL","DL"],["EDGE","EDGE"],["LB","LB"],["CB","CB"],["S","S"],["ST","K/P/LS"]];
+var LONG={QB:"quarterback",RB:"running back",WR:"wide receiver",TE:"tight end",OL:"offensive lineman",DL:"defensive lineman",EDGE:"edge rusher",LB:"linebacker",CB:"cornerback",S:"safety",ST:"specialist",ATH:"athlete","":"player"};
+var COACH={QB:"quarterbacks",RB:"running backs",WR:"wide receivers",TE:"tight ends",OL:"offensive line",DL:"defensive line",EDGE:"outside linebackers",LB:"linebackers",CB:"cornerbacks",S:"safeties",ST:"special teams",ATH:"recruiting","":"recruiting"};
+var REG={ME:"Northeast",NH:"Northeast",VT:"Northeast",MA:"Northeast",RI:"Northeast",CT:"Northeast",NY:"Northeast",
+ NJ:"Mid-Atlantic",PA:"Mid-Atlantic",DE:"Mid-Atlantic",MD:"Mid-Atlantic",DC:"Mid-Atlantic",VA:"Mid-Atlantic",WV:"Mid-Atlantic",
+ AL:"South",AR:"South",FL:"South",GA:"South",KY:"South",LA:"South",MS:"South",NC:"South",SC:"South",TN:"South",
+ TX:"Southwest",OK:"Southwest",NM:"Southwest",AZ:"Southwest",
+ CA:"West",OR:"West",WA:"West",NV:"West",UT:"West",CO:"West",ID:"West",MT:"West",WY:"West",AK:"West",HI:"West",
+ OH:"Midwest",MI:"Midwest",IN:"Midwest",IL:"Midwest",WI:"Midwest",MN:"Midwest",IA:"Midwest",MO:"Midwest",KS:"Midwest",NE:"Midwest",SD:"Midwest",ND:"Midwest"};
+var REGS=["Northeast","Mid-Atlantic","South","Southwest","Midwest","West"];
+var WIN_OPEN="2027-01-02", WIN_CLOSE="2027-01-16";
+
+var S={pos:"",lv:{FBS:1,FCS:1,D2:1},q:"",reg:"",conf:"",sort:"open",only:false,shown:15,fshown:20,open:{}};
+try{var sp=JSON.parse(localStorage.getItem("au_ct_state")||"{}"); if(sp.pos!=null)S.pos=sp.pos;}catch(e){}
+try{var prof=JSON.parse(localStorage.getItem("au_profile")||"{}"); if(!S.pos&&prof.position){var pp=String(prof.position).toUpperCase(); if(GMAP[pp])S.pos=GMAP[pp];}}catch(e){}
+var ME={}; try{ME=JSON.parse(localStorage.getItem("au_ct_me")||"{}");}catch(e){}
+function save(){try{localStorage.setItem("au_ct_state",JSON.stringify({pos:S.pos}));localStorage.setItem("au_ct_me",JSON.stringify(ME));}catch(e){}}
+
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtD(s){if(!s)return"";var d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}
+
+var TEAMS={}, LIST=[], PLAYERS=[];
+function build(){
+  TEAMS={}; LIST=[];
+  D.T.forEach(function(t){var lv=LV[t[1]]; if(!lv)return; var o={n:t[0],lv:lv,conf:t[2],st:t[3],rg:REG[t[3]]||"",out:{},inn:{},hout:{},hin:{},left:{},came:{}}; TEAMS[t[0]]=o; if(lv!=="D3")LIST.push(o);});
+  PLAYERS=D.P.map(function(p){return{f:p[0],l:p[1],pos:p[2],g:GMAP[p[2]]||"ATH",from:p[3],to:p[4],d:p[5],st:p[6],im:p[7]}}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
+  function inc(m,k){m[k]=(m[k]||0)+1}
+  PLAYERS.forEach(function(p){var a=TEAMS[p.from],b=p.to&&TEAMS[p.to];
+    if(a){inc(a.out,p.g);inc(a.out,"");(a.left[p.g]=a.left[p.g]||[]).push(p)}
+    if(b){inc(b.inn,p.g);inc(b.inn,"");(b.came[p.g]=b.came[p.g]||[]).push(p)}});
+  Object.keys(D.Q||{}).forEach(function(s){var t=TEAMS[s]; if(!t)return; String(D.Q[s]).split(",").forEach(function(v,i){if(!v)return; var x=v.split("."),g=GMAP[HP[i]]||"ATH",o=+x[0]||0,n=+x[1]||0; t.hout[g]=(t.hout[g]||0)+o;t.hout[""]=(t.hout[""]||0)+o;t.hin[g]=(t.hin[g]||0)+n;t.hin[""]=(t.hin[""]||0)+n;});});
+  var confs={}; LIST.forEach(function(t){if(t.conf)confs[t.conf]=1});
+  $("ct-conf").innerHTML='<option value="">All conferences</option>'+Object.keys(confs).sort().map(function(c){return'<option>'+esc(c)+'</option>'}).join("");
+  $("ct-conf").value=S.conf;
+}
+function lvOk(t){return t&&S.lv[t.lv]}
+function teamVals(t){var g=S.pos,o=t.out[g]||0,i=t.inn[g]||0;return{o:o,i:i,open:Math.max(o-i,0),last:t.hout[g]||0}}
+
+function renderWindow(){
+  var now=new Date(),op=new Date(WIN_OPEN+"T00:00:00"),cl=new Date(WIN_CLOSE+"T23:59:59"),day=864e5,h;
+  if(now<op){var n=Math.ceil((op-now)/day);
+    h='<div class="big">'+n+' day'+(n===1?'':'s')+'</div><div class="txt">until the FBS/FCS portal window opens <b>'+fmtD(WIN_OPEN)+'</b>. Coaches are building their lists right now. <b>Send your first email before it opens.</b> Then email again the day it closes ('+fmtD(WIN_CLOSE)+').</div>';}
+  else if(now<=cl){var m=Math.ceil((cl-now)/day);
+    h='<div class="big">Window open</div><div class="txt">Closes <b>'+fmtD(WIN_CLOSE)+'</b> ('+m+' day'+(m===1?'':'s')+' left). Chairs are emptying every day. Check back daily and hit the new ones first.</div>';}
+  else{h='<div class="big">Window closed</div><div class="txt">The FBS/FCS window closed '+fmtD(WIN_CLOSE)+'. The chairs still open below are the ones coaches have to fill now. <b>Send your follow-up email today.</b></div>';}
+  $("ct-window").innerHTML=h;
+}
+function renderPos(){
+  $("ct-pos").innerHTML=GROUPS.map(function(g){return'<button class="chip'+(S.pos===g[0]?' on':'')+'" data-p="'+g[0]+'" type="button">'+g[1]+'</button>'}).join("");
+}
+function renderLv(){
+  $("ct-lv").innerHTML=["FBS","FCS","D2"].map(function(l){return'<button class="chip'+(S.lv[l]?' on':'')+'" data-l="'+l+'" type="button">'+l+'</button>'}).join("");
+}
+function feedRows(){var g=S.pos,q=S.q;
+  return PLAYERS.filter(function(p){var t=TEAMS[p.from]; if(g&&p.g!==g)return false; if(t&&!S.lv[t.lv])return false; if(!t&&!(S.lv.D2))return false;
+    if(S.reg&&(!t||t.rg!==S.reg))return false; if(S.conf&&(!t||t.conf!==S.conf))return false;
+    if(q){var h=(p.f+" "+p.l+" "+p.from+" "+p.to+" "+(t?t.conf+" "+t.st:"")).toLowerCase(); if(h.indexOf(q)<0)return false;}
+    return true;});
+}
+function renderStats(){
+  var rows=feedRows(),inP=0,com=0; rows.forEach(function(p){p.to?com++:inP++});
+  var sch=0; LIST.forEach(function(t){if(lvOk(t)&&teamVals(t).open>0)sch++});
+  var pl=S.pos?GROUPS.filter(function(g){return g[0]===S.pos})[0][1]+"s":"players";
+  $("ct-stats").innerHTML='<div class="stat"><b>'+inP+'</b><span>'+pl+' in the portal</span></div><div class="stat"><b>'+com+'</b><span>already committed</span></div><div class="stat g"><b>'+sch+'</b><span>schools with open chairs</span></div>';
+}
+function boardRows(){var q=S.q;
+  var r=LIST.filter(function(t){if(!lvOk(t))return false; if(S.reg&&t.rg!==S.reg)return false; if(S.conf&&t.conf!==S.conf)return false;
+    if(q&&(t.n+" "+t.conf+" "+t.st+" "+t.lv).toLowerCase().indexOf(q)<0)return false;
+    var v=teamVals(t); t._v=v; if(S.only&&v.open<1)return false; if(!q&&!S.conf&&v.o===0&&v.i===0&&v.last===0)return false; return true;});
+  r.sort(function(a,b){var x=a._v,y=b._v;
+    if(S.sort==="az")return a.n.localeCompare(b.n);
+    if(S.sort==="last")return y.last-x.last||y.open-x.open||a.n.localeCompare(b.n);
+    return y.open-x.open||y.o-x.o||y.last-x.last||a.n.localeCompare(b.n);});
+  return r;
+}
+function tagFor(v){
+  if(v.open>0)return'<span class="tag o">'+v.open+' open chair'+(v.open>1?'s':'')+'</span>';
+  if(v.last>=3)return'<span class="tag w">High turnover</span>';
+  if(v.o>0)return'<span class="tag m">Refilled</span>';
+  return'<span class="tag m">No openings yet</span>';
+}
+function emailFor(t){
+  var g=S.pos,pos=LONG[g]||"player",grad=ME.grad||"[grad year]";
+  var subj=grad+" "+(g&&g!=="ST"?g:pos)+" | "+(ME.name||"[your name]")+" | "+(ME.hw||"[height, weight]");
+  var body="Coach,\n\nJust wondering if you're looking for a "+grad+" "+pos+"?\n\n"+(ME.hw||"[height, weight]")+". "+(ME.stat||"[one stat]")+".\nFilm: "+(ME.film||"[film link]")+"\n\n"+(ME.name||"[your name]")+(ME.hs?"\n"+ME.hs:"");
+  return{s:subj,b:body};
+}
+function detail(t){
+  var g=S.pos,v=t._v||teamVals(t),left=(g?t.left[g]:[].concat.apply([],Object.keys(t.left).map(function(k){return t.left[k]})))||[],came=(g?t.came[g]:[].concat.apply([],Object.keys(t.came).map(function(k){return t.came[k]})))||[];
+  function pl(p,out){return'<div class="pl"><div>'+esc(p.f+" "+p.l)+' <span style="color:var(--blue);font-weight:800">'+esc(p.pos)+'</span></div><span>'+(out?(p.to?'→ '+esc(p.to):'Still in portal'):'from '+esc(p.from))+' · '+fmtD(p.d)+'</span></div>'}
+  var e=emailFor(t),posName=g?(GROUPS.filter(function(x){return x[0]===g})[0][1]):"players";
+  var gq=encodeURIComponent(t.n+" football "+COACH[g]+" coach staff directory");
+  return'<div class="cols"><div class="box"><h4>Left this cycle ('+left.length+')</h4>'+(left.length?left.map(function(p){return pl(p,1)}).join(""):'<div class="pl">Nobody yet at this position.</div>')+'</div>'+
+    '<div class="box"><h4>Signed from the portal ('+came.length+')</h4>'+(came.length?came.map(function(p){return pl(p,0)}).join(""):'<div class="pl">Nobody yet.</div>')+'</div></div>'+
+    '<p style="margin:12px 0 0">Last cycle, '+esc(t.n)+' lost <b>'+v.last+'</b> '+(g?posName+(v.last===1?'':'s'):"players")+' to the portal and signed <b>'+(t.hin[g]||0)+'</b>.</p>'+
+    '<div class="email"><h4 style="margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Email the '+COACH[g]+' coach, not the head coach</h4>'+
+    '<pre data-s="'+esc(e.s)+'">Subject: '+esc(e.s)+'\n\n'+esc(e.b)+'</pre>'+
+    '<button class="sbtn" type="button" data-copy="1">Copy email</button><a class="sbtn ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q='+gq+'">Find the '+COACH[g]+' coach ↗</a></div>';
+}
+function renderBoard(){
+  var r=boardRows(),n=Math.min(S.shown,r.length);
+  var pl=S.pos?(GROUPS.filter(function(g){return g[0]===S.pos})[0][1]):"any position";
+  $("ct-board-sub").textContent=(S.pos?"Schools that lost a "+pl+" this cycle, or lost a lot of them last cycle.":"Schools that lost players this cycle, or lost a lot of them last cycle.")+" Tap a school to open it.";
+  $("ct-status").textContent=r.length?("Showing "+n+" of "+r.length+" schools"):"";
+  if(!r.length){$("ct-list").innerHTML='<div class="empty">No schools match yet. Try another position, turn off "Open chairs only", or add a level. The list fills up fast once the window opens.</div>';$("ct-more").style.display="none";return;}
+  $("ct-list").innerHTML=r.slice(0,n).map(function(t){var v=t._v;
+    return'<div class="item'+(v.open>0?' hot':'')+(S.open[t.n]?' open':'')+'" data-t="'+esc(t.n)+'"><div class="main">'+
+    '<div class="who"><div class="nm">'+esc(t.n)+'</div><div class="sub">'+t.lv+(t.conf?' · '+esc(t.conf):'')+(t.st?' · '+esc(t.st):'')+'</div></div>'+
+    '<div class="num o"><span class="lbl">Lost</span><b>'+v.o+'</b></div><div class="num i"><span class="lbl">Signed</span><b>'+v.i+'</b></div><div class="num l"><span class="lbl">Last cycle</span><b>'+v.last+'</b></div><div class="tg">'+tagFor(v)+'</div></div>'+
+    '<div class="more-info">'+(S.open[t.n]?detail(t):'')+'</div></div>'}).join("");
+  $("ct-more").style.display=n<r.length?"block":"none";
+}
+function renderFeed(){
+  var r=feedRows(),n=Math.min(S.fshown,r.length);
+  if(!r.length){$("ct-feed").innerHTML='<div class="empty">No players at this position yet this cycle. Check back. It updates every day.</div>';$("ct-fmore").style.display="none";return;}
+  $("ct-feed").innerHTML=r.slice(0,n).map(function(p){var t=TEAMS[p.from];
+    return'<div class="fr"><div class="who"><b>'+esc(p.f+" "+p.l)+'</b>'+(p.st?'<span class="stars">'+"★★★★★".slice(0,p.st)+'</span>':'')+'</div><div class="pz">'+esc(p.pos)+'</div><div class="fm">'+esc(p.from)+(t?' <span style="color:#6b7782">· '+t.lv+'</span>':'')+'</div><div class="to '+(p.to?'c':'p')+'">'+(p.to?'→ '+esc(p.to):'In the portal')+'</div><div class="dt">'+fmtD(p.d)+'</div></div>'}).join("");
+  $("ct-fmore").style.display=n<r.length?"block":"none";
+}
+function renderAll(){renderPos();renderLv();renderStats();renderBoard();renderFeed();}
+function meta(){
+  $("ct-n").textContent=PLAYERS.length.toLocaleString();
+  var d=new Date(D.pulled);$("ct-upd").textContent="updated "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+}
+
+$("ct-pos").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;S.pos=b.getAttribute("data-p");S.shown=15;S.fshown=20;save();renderAll();});
+$("ct-lv").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;var l=b.getAttribute("data-l");if(S.lv[l]){delete S.lv[l]}else{S.lv[l]=1}S.shown=15;renderAll();});
+$("ct-q").addEventListener("input",function(e){S.q=e.target.value.trim().toLowerCase();S.shown=15;S.fshown=20;renderStats();renderBoard();renderFeed();});
+$("ct-reg").innerHTML='<option value="">All regions</option>'+REGS.map(function(r){return'<option>'+r+'</option>'}).join("");
+$("ct-reg").addEventListener("change",function(e){S.reg=e.target.value;S.shown=15;renderAll();});
+$("ct-conf").addEventListener("change",function(e){S.conf=e.target.value;S.shown=15;renderAll();});
+$("ct-sort").addEventListener("change",function(e){S.sort=e.target.value;renderBoard();});
+$("ct-only").addEventListener("change",function(e){S.only=e.target.checked;S.shown=15;renderBoard();});
+$("ct-more").addEventListener("click",function(){S.shown+=25;renderBoard();});
+$("ct-fmore").addEventListener("click",function(){S.fshown+=30;renderFeed();});
+$("ct-list").addEventListener("click",function(e){
+  var c=e.target.closest("[data-copy]");
+  if(c){var pre=c.parentNode.querySelector("pre"),txt=pre.textContent;
+    var done=function(){c.textContent="Copied ✓";setTimeout(function(){c.textContent="Copy email"},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(x){}document.body.removeChild(ta)}
+    return;}
+  if(e.target.closest(".more-info"))return;
+  var it=e.target.closest(".item");if(!it)return;var n=it.getAttribute("data-t");
+  if(S.open[n]){delete S.open[n];it.classList.remove("open");it.querySelector(".more-info").innerHTML=""}
+  else{S.open[n]=1;it.classList.add("open");it.querySelector(".more-info").innerHTML=detail(TEAMS[n])}
+});
+Array.prototype.forEach.call(document.querySelectorAll("#ct-me input"),function(inp){var k=inp.getAttribute("data-k");inp.value=ME[k]||"";
+  if(!ME.name&&k==="name"){try{var p=JSON.parse(localStorage.getItem("au_profile")||"{}");var nm=[p.firstName||p.first_name,p.lastName||p.last_name].filter(Boolean).join(" ");if(nm){inp.value=nm;ME.name=nm}}catch(e){}}
+  inp.addEventListener("input",function(){ME[k]=inp.value.trim();save();
+    Array.prototype.forEach.call(document.querySelectorAll(".ct .item.open"),function(it){it.querySelector(".more-info").innerHTML=detail(TEAMS[it.getAttribute("data-t")])});});});
+
+function start(){build();meta();renderWindow();renderAll();}
+if(D)start(); else {$("ct-list").innerHTML='<div class="empty">Loading today\'s portal data…</div>';}
+if(DATA_URL&&DATA_URL.indexOf("__")!==0){fetch(DATA_URL+(DATA_URL.indexOf("?")<0?"?":"&")+"v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.T&&j.P&&(!D||new Date(j.pulled)>new Date(D.pulled))){D=j;start();}}).catch(function(){});}
+})();
+</script>
