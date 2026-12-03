@@ -23,11 +23,11 @@ jobs:
       - name: Build
         env:
           CT_DATA_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/portal/data.json
-        run: python3 portal/build.py raw portal/out-tmp && mv portal/out-tmp/data.json portal/data.json && mv portal/out-tmp/tracker.html portal/tracker.html && rm -rf portal/out-tmp raw
+        run: python3 portal/build.py raw portal/out-tmp && mv portal/out-tmp/data.json portal/data.json && mv portal/out-tmp/tracker.html portal/tracker.html && mv portal/out-tmp/tracker-clients.html portal/tracker-clients.html && rm -rf portal/out-tmp raw
       - name: Commit if changed
         run: |
           git config user.name "portal-bot"
           git config user.email "portal-bot@users.noreply.github.com"
-          git add portal/data.json portal/tracker.html
+          git add portal/data.json portal/tracker.html portal/tracker-clients.html
           git diff --cached --quiet || git commit -m "Portal data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git push

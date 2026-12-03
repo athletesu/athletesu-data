@@ -52,4 +52,9 @@ trk = (body.replace("__DATA__", "null").replace("__DATA_URL__", DATA_URL)
        .replace("__WIN_OPEN__", WIN_OPEN).replace("__WIN_CLOSE__", WIN_CLOSE)
        .replace("__LASTCYCLE__", LAST).replace("__CYCLE__", CYCLE).replace("{{LOGO}}", '<span id="ct-logo-slot"></span>'))
 open(os.path.join(out, "tracker.html"), "w").write(trk)
+# tracker-clients.html: same tracker for paying clients — no apply CTAs, no gate
+import re
+cli = re.sub(r'\n  <div class="aumc">.*?</div>\n', '\n', trk, flags=re.S)
+cli = cli.replace('<p class="credit">', '<p class="credit">Built for AthletesU clients. ', 1)
+open(os.path.join(out, "tracker-clients.html"), "w").write(cli)
 print(f"teams={len(T)} current={len(P)} lastcycle={len(last)} data={len(js)//1024}KB page={len(page)//1024}KB")
