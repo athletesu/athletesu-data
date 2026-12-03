@@ -125,7 +125,6 @@ html,body{margin:0!important;padding:0!important;background:#000!important}
   <p class="lede">Every player who's entered the 2027 transfer portal, and every school that lost players at your position. FBS, FCS and D2. Updated daily.</p>
   <p class="how"><b>How to use it:</b> pick your position. Schools with <b style="color:var(--open)">open chairs</b> lost more players than they've signed. Schools marked <b style="color:#f0b072">high turnover</b> lost a lot of players at your spot last cycle, so expect chairs there too. Open a school to see who left and how to reach that school's position coach, coordinator and recruiting staff.</p>
 
-  <div class="window" id="ct-window"></div>
 
   <div class="poslbl">Your positions <span style="text-transform:none;letter-spacing:0;font-weight:600">· pick as many as you play</span></div>
   <div class="chips pos" id="ct-pos"></div>
@@ -284,6 +283,7 @@ function teamVals(t){var r={o:0,i:0,open:0,last:0,lastIn:0};sel().forEach(functi
 function primary(t){var s=S.pos;for(var k=0;k<s.length;k++){if(t.out[s[k]])return s[k];}return s[0]||""}
 
 function renderWindow(){
+  if(!$("ct-window"))return;
   var now=new Date(),op=new Date(WIN_OPEN+"T00:00:00"),cl=new Date(WIN_CLOSE+"T23:59:59"),day=864e5,h;
   if(now<op){var n=Math.ceil((op-now)/day);
     h='<div class="big">'+n+' day'+(n===1?'':'s')+'</div><div class="txt">until the FBS/FCS portal window opens <b>'+fmtD(WIN_OPEN)+'</b>. Coaches are building their lists right now. <b>Send your first email before it opens.</b> Then email again the day it closes ('+fmtD(WIN_CLOSE)+').</div>';}

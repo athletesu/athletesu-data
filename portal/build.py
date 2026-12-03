@@ -59,6 +59,7 @@ cli = (body.replace("__CLIENT__", "true").replace("__DATA__", "null").replace("_
        .replace("__CYCLE__", CYCLE).replace("{{LOGO}}", '<span id="ct-logo-slot"></span>'))
 cli = re.sub(r'\n  <div class="aumc">.*?</div>\n', '\n', cli, flags=re.S)
 cli = re.sub(r'\n  <details class="me".*?</details>\n', '\n', cli, flags=re.S)
+cli = cli.replace('\n  <div class="window" id="ct-window"></div>\n', '\n')
 cli = cli.replace("Open a school to see who left and copy a 3-line email to their position coach.", "Open a school to see who left and how to reach that school's position coach, coordinator and recruiting staff.")
 cli = cli.replace('<p class="credit">', '<p class="credit">Built for AthletesU clients. ', 1)
 open(os.path.join(out, "tracker-clients.html"), "w").write(cli)
