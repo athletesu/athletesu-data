@@ -121,7 +121,7 @@ html,body{margin:0!important;padding:0!important;background:#000!important}
 
   <div class="window" id="ct-window"></div>
 
-  <div class="poslbl">Your position</div>
+  <div class="poslbl">Your positions <span style="text-transform:none;letter-spacing:0;font-weight:600">· pick as many as you play</span></div>
   <div class="chips pos" id="ct-pos"></div>
 
   <div class="stats" id="ct-stats"></div>
@@ -202,9 +202,9 @@ var REG={ME:"Northeast",NH:"Northeast",VT:"Northeast",MA:"Northeast",RI:"Northea
 var REGS=["Northeast","Mid-Atlantic","South","Southwest","Midwest","West"];
 var WIN_OPEN="__WIN_OPEN__", WIN_CLOSE="__WIN_CLOSE__";
 
-var S={pos:"",lv:{FBS:1,FCS:1,D2:1},q:"",reg:"",conf:"",sort:"open",only:false,shown:15,fshown:20,open:{}};
-try{var sp=JSON.parse(localStorage.getItem("au_ct_state")||"{}"); if(sp.pos!=null)S.pos=sp.pos;}catch(e){}
-try{var prof=JSON.parse(localStorage.getItem("au_profile")||"{}"); if(!S.pos&&prof.position){var pp=String(prof.position).toUpperCase(); if(GMAP[pp])S.pos=GMAP[pp];}}catch(e){}
+var S={pos:[],lv:{FBS:1,FCS:1,D2:1},q:"",reg:"",conf:"",sort:"open",only:false,shown:15,fshown:20,open:{}};
+try{var sp=JSON.parse(localStorage.getItem("au_ct_state")||"{}"); if(Array.isArray(sp.pos))S.pos=sp.pos; else if(sp.pos)S.pos=[sp.pos];}catch(e){}
+try{var prof=JSON.parse(localStorage.getItem("au_profile")||"{}"); if(!S.pos.length&&prof.position){String(prof.position).toUpperCase().split(/\s*,\s*/).forEach(function(pp){var g=GMAP[pp];if(g&&S.pos.indexOf(g)<0)S.pos.push(g);});}}catch(e){}
 var ME={}; try{ME=JSON.parse(localStorage.getItem("au_ct_me")||"{}");}catch(e){}
 function save(){try{localStorage.setItem("au_ct_state",JSON.stringify({pos:S.pos}));localStorage.setItem("au_ct_me",JSON.stringify(ME));}catch(e){}}
 
@@ -227,7 +227,11 @@ function build(){
   $("ct-conf").value=S.conf;
 }
 function lvOk(t){return t&&S.lv[t.lv]}
-function teamVals(t){var g=S.pos,o=t.out[g]||0,i=t.inn[g]||0;return{o:o,i:i,open:Math.max(o-i,0),last:t.hout[g]||0}}
+function lbl(g){var x=GROUPS.filter(function(y){return y[0]===g})[0];return x?x[1]:g}
+function posLabel(){return S.pos.map(lbl).join(" / ")}
+function sel(){return S.pos.length?S.pos:[""]}
+function teamVals(t){var r={o:0,i:0,open:0,last:0,lastIn:0};sel().forEach(function(g){var o=t.out[g]||0,i=t.inn[g]||0;r.o+=o;r.i+=i;r.open+=Math.max(o-i,0);r.last+=t.hout[g]||0;r.lastIn+=t.hin[g]||0;});return r}
+function primary(t){var s=S.pos;for(var k=0;k<s.length;k++){if(t.out[s[k]])return s[k];}return s[0]||""}
 
 function renderWindow(){
   var now=new Date(),op=new Date(WIN_OPEN+"T00:00:00"),cl=new Date(WIN_CLOSE+"T23:59:59"),day=864e5,h;
@@ -239,13 +243,13 @@ function renderWindow(){
   $("ct-window").innerHTML=h;
 }
 function renderPos(){
-  $("ct-pos").innerHTML=GROUPS.map(function(g){return'<button class="chip'+(S.pos===g[0]?' on':'')+'" data-p="'+g[0]+'" type="button">'+g[1]+'</button>'}).join("");
+  $("ct-pos").innerHTML=GROUPS.map(function(g){var on=g[0]===""?!S.pos.length:S.pos.indexOf(g[0])>=0;return'<button class="chip'+(on?' on':'')+'" data-p="'+g[0]+'" type="button" aria-pressed="'+on+'">'+g[1]+'</button>'}).join("");
 }
 function renderLv(){
   $("ct-lv").innerHTML=["FBS","FCS","D2"].map(function(l){return'<button class="chip'+(S.lv[l]?' on':'')+'" data-l="'+l+'" type="button">'+l+'</button>'}).join("");
 }
-function feedRows(){var g=S.pos,q=S.q;
-  return PLAYERS.filter(function(p){var t=TEAMS[p.from]; if(g&&p.g!==g)return false; if(t&&!S.lv[t.lv])return false; if(!t&&!(S.lv.D2))return false;
+function feedRows(){var q=S.q;
+  return PLAYERS.filter(function(p){var t=TEAMS[p.from]; if(S.pos.length&&S.pos.indexOf(p.g)<0)return false; if(t&&!S.lv[t.lv])return false; if(!t&&!(S.lv.D2))return false;
     if(S.reg&&(!t||t.rg!==S.reg))return false; if(S.conf&&(!t||t.conf!==S.conf))return false;
     if(q){var h=(p.f+" "+p.l+" "+p.from+" "+p.to+" "+(t?t.conf+" "+t.st:"")).toLowerCase(); if(h.indexOf(q)<0)return false;}
     return true;});
@@ -253,7 +257,7 @@ function feedRows(){var g=S.pos,q=S.q;
 function renderStats(){
   var rows=feedRows(),inP=0,com=0; rows.forEach(function(p){p.to?com++:inP++});
   var sch=0; LIST.forEach(function(t){if(lvOk(t)&&teamVals(t).open>0)sch++});
-  var pl=S.pos?GROUPS.filter(function(g){return g[0]===S.pos})[0][1]+"s":"players";
+  var pl=S.pos.length===1?lbl(S.pos[0])+"s":S.pos.length?posLabel()+" players":"players";
   $("ct-stats").innerHTML='<div class="stat"><b>'+inP+'</b><span>'+pl+' in the portal</span></div><div class="stat"><b>'+com+'</b><span>already committed</span></div><div class="stat g"><b>'+sch+'</b><span>schools with open chairs</span></div>';
 }
 function boardRows(){var q=S.q;
@@ -273,27 +277,29 @@ function tagFor(v){
   return'<span class="tag m">No openings yet</span>';
 }
 function emailFor(t){
-  var g=S.pos,pos=LONG[g]||"player",grad=ME.grad||"[grad year]";
+  var g=primary(t),pos=LONG[g]||"player",grad=ME.grad||"[grad year]";
   var subj=grad+" "+(g&&g!=="ST"?g:pos)+" | "+(ME.name||"[your name]")+" | "+(ME.hw||"[height, weight]");
   var body="Coach,\n\nJust wondering if you're looking for a "+grad+" "+pos+"?\n\n"+(ME.hw||"[height, weight]")+". "+(ME.stat||"[one stat]")+".\nFilm: "+(ME.film||"[film link]")+"\n\n"+(ME.name||"[your name]")+(ME.hs?"\n"+ME.hs:"");
   return{s:subj,b:body};
 }
 function detail(t){
-  var g=S.pos,v=t._v||teamVals(t),left=(g?t.left[g]:[].concat.apply([],Object.keys(t.left).map(function(k){return t.left[k]})))||[],came=(g?t.came[g]:[].concat.apply([],Object.keys(t.came).map(function(k){return t.came[k]})))||[];
+  var g=primary(t),v=t._v||teamVals(t),gs=S.pos.length?S.pos:Object.keys(t.left).concat(Object.keys(t.came)),uniq={};gs=gs.filter(function(k){if(uniq[k])return false;uniq[k]=1;return true});
+  function gather(m){return [].concat.apply([],gs.map(function(k){return m[k]||[]})).sort(function(a,b){return a.d<b.d?1:-1})}
+  var left=gather(t.left),came=gather(t.came);
   function pl(p,out){return'<div class="pl"><div>'+esc(p.f+" "+p.l)+' <span style="color:var(--blue);font-weight:800">'+esc(p.pos)+'</span></div><span>'+(out?(p.to?'→ '+esc(p.to):'Still in portal'):'from '+esc(p.from))+' · '+fmtD(p.d)+'</span></div>'}
-  var e=emailFor(t),posName=g?(GROUPS.filter(function(x){return x[0]===g})[0][1]):"players";
+  var e=emailFor(t),posName=S.pos.length===1?lbl(S.pos[0])+(v.last===1?'':'s'):S.pos.length?posLabel()+" players":"players";
   var gq=encodeURIComponent(t.n+" football "+COACH[g]+" coach staff directory");
-  return'<div class="cols"><div class="box"><h4>Left this cycle ('+left.length+')</h4>'+(left.length?left.map(function(p){return pl(p,1)}).join(""):'<div class="pl">Nobody yet at this position.</div>')+'</div>'+
+  return'<div class="cols"><div class="box"><h4>Left this cycle ('+left.length+')</h4>'+(left.length?left.map(function(p){return pl(p,1)}).join(""):'<div class="pl">Nobody yet at '+(S.pos.length>1?'these positions':'this position')+'.</div>')+'</div>'+
     '<div class="box"><h4>Signed from the portal ('+came.length+')</h4>'+(came.length?came.map(function(p){return pl(p,0)}).join(""):'<div class="pl">Nobody yet.</div>')+'</div></div>'+
-    '<p style="margin:12px 0 0">Last cycle, '+esc(t.n)+' lost <b>'+v.last+'</b> '+(g?posName+(v.last===1?'':'s'):"players")+' to the portal and signed <b>'+(t.hin[g]||0)+'</b>.</p>'+
+    '<p style="margin:12px 0 0">Last cycle, '+esc(t.n)+' lost <b>'+v.last+'</b> '+posName+' to the portal and signed <b>'+v.lastIn+'</b>.</p>'+
     '<div class="email"><h4 style="margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Email the '+COACH[g]+' coach, not the head coach</h4>'+
     '<pre data-s="'+esc(e.s)+'">Subject: '+esc(e.s)+'\n\n'+esc(e.b)+'</pre>'+
     '<button class="sbtn" type="button" data-copy="1">Copy email</button><a class="sbtn ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q='+gq+'">Find the '+COACH[g]+' coach ↗</a></div>';
 }
 function renderBoard(){
   var r=boardRows(),n=Math.min(S.shown,r.length);
-  var pl=S.pos?(GROUPS.filter(function(g){return g[0]===S.pos})[0][1]):"any position";
-  $("ct-board-sub").textContent=(S.pos?"Schools that lost a "+pl+" this cycle, or lost a lot of them last cycle.":"Schools that lost players this cycle, or lost a lot of them last cycle.")+" Tap a school to open it.";
+  var pl=posLabel();
+  $("ct-board-sub").textContent=(S.pos.length?"Schools that lost a "+pl+" this cycle, or lost a lot of them last cycle.":"Schools that lost players this cycle, or lost a lot of them last cycle.")+" Tap a school to open it.";
   $("ct-status").textContent=r.length?("Showing "+n+" of "+r.length+" schools"):"";
   if(!r.length){$("ct-list").innerHTML='<div class="empty">No schools match yet. Try another position, turn off "Open chairs only", or add a level. The list fills up fast once the window opens.</div>';$("ct-more").style.display="none";return;}
   $("ct-list").innerHTML=r.slice(0,n).map(function(t){var v=t._v;
@@ -316,7 +322,7 @@ function meta(){
   var d=new Date(D.pulled);$("ct-upd").textContent="updated "+d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
 }
 
-$("ct-pos").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;S.pos=b.getAttribute("data-p");S.shown=15;S.fshown=20;save();renderAll();});
+$("ct-pos").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;var p=b.getAttribute("data-p");if(!p){S.pos=[];}else{var i=S.pos.indexOf(p);if(i>=0)S.pos.splice(i,1);else S.pos.push(p);}S.shown=15;S.fshown=20;save();renderAll();});
 $("ct-lv").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;var l=b.getAttribute("data-l");if(S.lv[l]){delete S.lv[l]}else{S.lv[l]=1}S.shown=15;renderAll();});
 $("ct-q").addEventListener("input",function(e){S.q=e.target.value.trim().toLowerCase();S.shown=15;S.fshown=20;renderStats();renderBoard();renderFeed();});
 $("ct-reg").innerHTML='<option value="">All regions</option>'+REGS.map(function(r){return'<option>'+r+'</option>'}).join("");
