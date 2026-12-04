@@ -1,0 +1,260 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0!important;padding:0!important;background:#000!important}
+.fr,.fr *{box-sizing:border-box}
+.fr{--bg:#000;--panel:#0e1114;--panel2:#141920;--line:#1f252b;--fg:#fff;--muted:#93a1ad;--soft:#c9d3da;--blue:#7CC5E8;--ink:#04121a;--ok:#2fb37a;--warn:#d8893a;
+  --c1:#7CC5E8;--c2:#2fb37a;--c3:#b48cf0;--c4:#f0c060;--c5:#ef7d6b;--c6:#5fd3c4;
+  background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.5;min-height:100vh;padding:28px 16px 80px}
+.fr .wrap{max-width:980px;margin:0 auto}
+.fr .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fr .logo{height:28px;width:auto;display:block}
+.fr h1{font-size:clamp(32px,6vw,54px);line-height:1.04;letter-spacing:-.03em;margin:30px 0 12px;font-weight:800}
+.fr h1 .b{color:var(--blue)}
+.fr h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:34px 0 4px}
+.fr .h2sub{font-size:14px;color:var(--muted);margin:0 0 14px}
+.fr .lede{font-size:17px;color:var(--soft);max-width:700px;margin:0 0 10px}
+.fr .step{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--blue);border-radius:6px;padding:3px 8px;margin-right:8px;vertical-align:3px}
+.fr .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fr .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fr label.f{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.fr label.f small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:#6b7782;margin-top:3px;line-height:1.35}
+.fr input,.fr select{display:block;width:100%;margin-top:6px;background:#0a0d10;border:1px solid var(--line);color:#fff;border-radius:9px;padding:10px 11px;font:inherit;font-size:15px}
+.fr input:focus,.fr select:focus{outline:2px solid rgba(124,197,232,.5);border-color:var(--blue)}
+.fr .money{position:relative;display:block}
+.fr .money:before{content:"$";position:absolute;left:11px;bottom:11px;color:var(--muted);font-weight:700}
+.fr .money input{padding-left:22px}
+.fr .search{position:relative}
+.fr .search input{font-size:16px;padding:13px 14px}
+.fr .sugg{position:absolute;left:0;right:0;top:100%;z-index:20;background:#0b0f13;border:1px solid var(--line);border-radius:12px;margin-top:6px;max-height:320px;overflow:auto;display:none;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.fr .sugg.on{display:block}
+.fr .sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #161b21;color:#fff;font:inherit;font-size:14px;padding:10px 12px;cursor:pointer}
+.fr .sugg button:first-child{border-top:0}
+.fr .sugg button:hover,.fr .sugg button.hi{background:#141a20}
+.fr .sugg span{color:var(--muted);font-size:12px;white-space:nowrap}
+.fr .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fr .chip{background:var(--panel2);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.fr .chip.on{background:var(--blue);border-color:var(--blue);color:var(--ink)}
+.fr .empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+.fr table.sum{width:100%;border-collapse:collapse;font-size:14px}
+.fr table.sum th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b7782;font-weight:700;padding:0 10px 8px}
+.fr table.sum td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:middle}
+.fr table.sum td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr table.sum th.n{text-align:right}
+.fr .tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.fr .tag.ok{background:var(--ok);color:#02150c}
+.fr .tag.close{background:rgba(216,137,58,.16);color:#f0b072;border:1px solid rgba(216,137,58,.4)}
+.fr .tag.gap{background:#1b2128;color:var(--soft)}
+.fr .school{margin-top:12px}
+.fr .shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.fr .sname{font-size:18px;font-weight:800;line-height:1.2}
+.fr .smeta{font-size:12px;color:var(--muted);margin-top:3px}
+.fr .rm{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.fr .rm:hover{color:#fff;border-color:#3a434c}
+.fr .coa{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;color:var(--soft)}
+.fr .coa b{color:#fff;font-size:16px}
+.fr .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#1b2128;margin:12px 0 6px}
+.fr .bar i{display:block;height:100%}
+.fr .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted)}
+.fr .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.fr .result{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel2)}
+.fr .result .big{font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fr .result .big.ok{color:var(--ok)}
+.fr .result small{color:var(--muted);font-size:12px}
+.fr .rows{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.fr .src{background:#0b0f13;border:1px solid var(--line);border-radius:12px;padding:12px}
+.fr .src h4{margin:0 0 2px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+.fr .src h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.fr .src p{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+.fr .src .q{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.fr .src .q button{background:var(--panel2);border:1px solid var(--line);color:var(--soft);border-radius:7px;padding:4px 8px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.fr .src .q button.on{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+.fr .src a{color:var(--blue)!important;font-size:12px;font-weight:700;text-decoration:none!important}
+.fr .src.off{opacity:.55}
+.fr .hint{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}
+.fr .hint.g{background:rgba(47,179,122,.14);color:#6fd6a6}
+.fr .hint.y{background:rgba(216,137,58,.14);color:#f0b072}
+.fr .hint.r{background:rgba(239,125,107,.14);color:#f3a194}
+.fr .aumc{margin:30px 0;padding:26px 22px;text-align:center;border:1px solid rgba(124,197,232,.35);border-radius:16px;background:linear-gradient(180deg,#0d1a24 0%,#0b0e11 100%)}
+.fr .aumc h3{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.fr .aumc p{margin:0 auto 16px;max-width:560px;font-size:15px;line-height:1.55;color:var(--muted)}
+.fr .btn{display:inline-block;padding:14px 26px;border-radius:12px;background:var(--blue);color:var(--ink)!important;font-weight:800;font-size:15px;text-decoration:none!important}
+.fr details.six{margin-top:14px}
+.fr details.six summary{cursor:pointer;font-weight:800}
+.fr details.six ol{margin:10px 0 0;padding-left:20px;color:var(--soft);font-size:14px}
+.fr details.six li{margin:0 0 8px}
+.fr .credit{font-size:12px;color:#6b7782;margin-top:26px;line-height:1.6}
+@media (max-width:760px){
+  .fr .grid{grid-template-columns:1fr 1fr}
+  .fr .rows{grid-template-columns:1fr}
+  .fr table.sum .hm{display:none}
+}
+</style>
+
+<div class="fr"><div class="wrap">
+  <div class="top"><span id="ct-logo-slot"></span></div>
+
+  <h1>The Full Ride <span class="b">Calculator</span></h1>
+  <p class="lede">There are six ways to play college football for free, and most players only use the first one. Stack all six against each school's real cost of attendance and see which offer is actually a full ride.</p>
+  <details class="six"><summary>The 6 ways to pay for school</summary>
+    <ol>
+      <li><b>Athletic scholarship.</b> Offered at every level except D3 (and the Ivy and Pioneer leagues). At D2, NAIA and many FCS schools it's usually partial, so when a coach says "you have an offer," ask for the exact amount.</li>
+      <li><b>Academic (merit) scholarships from the school.</b> Free money for your grades and test scores. Every school has its own scale, so check each school's scholarship page.</li>
+      <li><b>Outside scholarships through your high school.</b> Your counselor has a list of local awards, and they get way fewer applicants than national ones.</li>
+      <li><b>Outside scholarships through your college.</b> Memorial and donor awards most students never apply for.</li>
+      <li><b>Revenue sharing.</b> D1 schools that opted in can now pay players directly.</li>
+      <li><b>Brand deals (NIL).</b> Sign up for Opendorse your first week on campus. Brands contact you.</li>
+    </ol>
+  </details>
+
+  <h2><span class="step">Step 1</span>Your info</h2>
+  <p class="h2sub">These apply to every school. All amounts are per year.</p>
+  <div class="card"><div class="grid">
+    <label class="f">Home state<small>Decides in-state vs out-of-state cost</small><select id="fr-home"></select></label>
+    <label class="f">GPA<small>We'll compare it to each school's average</small><input id="fr-gpa" inputmode="decimal" placeholder="3.40"></label>
+    <label class="f">High school outside scholarships<small>Local awards from your counselor's list</small><span class="money"><input id="fr-hs" inputmode="numeric" placeholder="0"></span></label>
+    <label class="f">Brand deals / NIL<small>Your estimate. Even small accounts land a few posts.</small><span class="money"><input id="fr-nil" inputmode="numeric" placeholder="0"></span></label>
+  </div></div>
+
+  <h2><span class="step">Step 2</span>Add your target schools</h2>
+  <p class="h2sub">Every FBS, FCS, D2, D3, NAIA and JUCO program on the Big Board. Add up to 12.</p>
+  <div class="search">
+    <input id="fr-q" type="search" placeholder="Search a school, city or state" autocomplete="off">
+    <div class="sugg" id="fr-sugg"></div>
+  </div>
+  <div class="chips" id="fr-lv"></div>
+
+  <div id="fr-sum-wrap" style="display:none">
+    <h2>Your full ride board</h2>
+    <p class="h2sub">Cost per year after stacking all six. Lowest cost first.</p>
+    <div class="card" style="padding:12px 6px"><table class="sum"><thead><tr><th>School</th><th class="n hm">Cost of attendance</th><th class="n hm">Stacked aid</th><th class="n">You pay / yr</th><th></th></tr></thead><tbody id="fr-sum"></tbody></table></div>
+  </div>
+
+  <div class="aumc">
+    <h3>Want this done for every school on your list?</h3>
+    <p>We run the full stack for our players' target schools: the real offer numbers, merit aid, revenue share and NIL, so you know which offer is actually a full ride before you sign.</p>
+    <a class="btn" href="https://www.athletes-university.com/start?utm_source=full-ride-calculator&amp;utm_medium=lead-magnet&amp;utm_campaign=full-ride-calculator&amp;utm_content=mid-cta">See if you qualify</a>
+  </div>
+
+  <div id="fr-schools"><div class="empty" id="fr-empty">Loading schools…</div></div>
+
+  <div class="aumc">
+    <h3>Never accept an offer until you've done the math.</h3>
+    <p>Our 1:1 program gets players offers and makes sure they stack every dollar on top of them. New spots open as current players commit.</p>
+    <a class="btn" href="https://www.athletes-university.com/start?utm_source=full-ride-calculator&amp;utm_medium=lead-magnet&amp;utm_campaign=full-ride-calculator&amp;utm_content=bottom-cta">See if you qualify</a>
+  </div>
+
+  <p class="credit">Cost of attendance is each school's published yearly cost (tuition, fees, housing, food, books) from federal IPEDS data on the AthletesU Big Board. Your actual cost can differ. Revenue sharing applies only to D1 schools that opted in, and the Ivy and Pioneer leagues and all of D3 don't offer athletic scholarships. These are estimates to plan with. Confirm every number with the coach and the school's financial aid office before you commit.</p>
+</div></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fm(n){n=Math.round(n||0);return (n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US")}
+function num(v){v=String(v==null?"":v).replace(/[^0-9.]/g,"");var n=parseFloat(v);return isFinite(n)?n:0}
+var STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+var LVL={FBS:"FBS",FCS:"FCS",DII:"D2",DIII:"D3",NAIA:"NAIA",JuCo:"JUCO"};
+var SRC=[["ath","Athletic scholarship","var(--c1)"],["merit","Academic / merit","var(--c2)"],["hs","High school outside","var(--c3)"],["col","College outside","var(--c4)"],["rev","Revenue sharing","var(--c5)"],["nil","Brand deals / NIL","var(--c6)"]];
+var S={home:"",gpa:"",hs:"",nil:"",lv:{},list:[]};
+try{var sv=JSON.parse(localStorage.getItem("au_frc_state")||"null");if(sv&&sv.list)S=Object.assign(S,sv);}catch(e){}
+try{var pr=JSON.parse(localStorage.getItem("au_profile")||"{}");if(!S.gpa&&pr.gpa){var gm={"3.5+":"3.6","3.0 – 3.49":"3.25","2.5 – 2.99":"2.75","Under 2.5":"2.4"};S.gpa=gm[pr.gpa]||String(pr.gpa).replace(/[^0-9.]/g,"").slice(0,4);}}catch(e){}
+function save(){try{localStorage.setItem("au_frc_state",JSON.stringify(S))}catch(e){}}
+var BB=null;
+
+function schoolRow(i){return BB.s[i]}
+function coa(r){var p=String(r[12]||"").split("/");var a=num(p[0]),b=num(p[1]||p[0]);var inst=S.home&&S.home===r[3];return{v:inst?a:(b||a),inst:inst,a:a,b:b}}
+function noAth(r){return r[0]==="DIII"||/ivy|pioneer/i.test(r[2]||"")}
+function isD1(r){return r[0]==="FBS"||r[0]==="FCS"}
+function calc(it){var r=schoolRow(it.i),c=coa(r),ath=noAth(r)?0:(it.athPct!=null?c.v*it.athPct:num(it.ath));
+  var parts={ath:ath,merit:num(it.merit),hs:num(S.hs),col:num(it.col),rev:isD1(r)?num(it.rev):0,nil:num(S.nil)};
+  var tot=0;for(var k in parts)tot+=parts[k];return{r:r,c:c,parts:parts,tot:tot,pay:c.v-tot}}
+function tagFor(x){if(x.c.v<=0)return'<span class="tag gap">No cost data</span>';if(x.pay<=0)return'<span class="tag ok">FULL RIDE</span>';if(x.pay<=x.c.v*.15)return'<span class="tag close">Almost there</span>';return'<span class="tag gap">'+Math.round(x.tot/x.c.v*100)+'% covered</span>'}
+
+function renderSum(){
+  if(!S.list.length){$("fr-sum-wrap").style.display="none";return;}
+  $("fr-sum-wrap").style.display="";
+  var rows=S.list.map(function(it){return calc(it)}).sort(function(a,b){return a.pay-b.pay});
+  $("fr-sum").innerHTML=rows.map(function(x){var r=x.r;return'<tr><td><b>'+esc(r[1])+'</b><div style="font-size:12px;color:var(--muted)">'+LVL[r[0]]+' · '+esc(r[3])+(x.c.inst?' · in-state':'')+'</div></td><td class="n hm">'+fm(x.c.v)+'</td><td class="n hm">'+fm(x.tot)+'</td><td class="n" style="font-weight:800;'+(x.pay<=0?'color:var(--ok)':'')+'">'+(x.pay<=0?(x.pay<0?'+'+fm(-x.pay):'$0'):fm(x.pay))+'</td><td>'+tagFor(x)+'</td></tr>'}).join("");
+}
+function meritHint(r){var g=num(S.gpa),a=num(r[7]);if(!g||!a)return"";
+  if(g>=a+.15)return'<span class="hint g">Your GPA is above their average ('+a.toFixed(2)+'). Strong merit candidate.</span>';
+  if(g>=a-.15)return'<span class="hint y">Your GPA is right at their average ('+a.toFixed(2)+').</span>';
+  return'<span class="hint r">Your GPA is below their average ('+a.toFixed(2)+'). Merit aid is less likely.</span>';}
+function card(it,ix){
+  var x=calc(it),r=x.r,c=x.c,na=noAth(r),d1=isD1(r);
+  var q=encodeURIComponent;
+  var bar=c.v>0?SRC.map(function(s){var v=x.parts[s[0]];if(!v)return"";var w=Math.min(v,Math.max(c.v,1))/Math.max(c.v,x.tot,1)*100;return'<i style="width:'+w.toFixed(2)+'%;background:'+s[2]+'" title="'+esc(s[1])+': '+fm(v)+'"></i>'}).join(""):"";
+  var pctBtns=[["Full",1],["3/4",.75],["Half",.5],["1/4",.25],["None",0]].map(function(p){return'<button type="button" data-k="athPct" data-v="'+p[1]+'" class="'+(it.athPct===p[1]?'on':'')+'">'+p[0]+'</button>'}).join("");
+  function money(k,val,dis){return'<span class="money"><input data-k="'+k+'" inputmode="numeric" placeholder="0" value="'+esc(val||"")+'"'+(dis?' disabled':'')+'></span>'}
+  return'<div class="card school" data-ix="'+ix+'"><div class="shead"><div><div class="sname">'+esc(r[1])+'</div><div class="smeta">'+LVL[r[0]]+' · '+esc(r[2]||"")+' · '+esc(r[4]||"")+(r[4]?', ':'')+esc(r[3])+'</div></div><button class="rm" type="button" data-rm="'+ix+'">Remove</button></div>'+
+  '<div class="coa"><span>Cost of attendance / yr: <b>'+(c.v?fm(c.v):'n/a')+'</b> '+(c.v?(c.inst?'(in-state)':(S.home?'(out-of-state)':'(out-of-state, set your home state)')):'')+'</span><span>4 years: <b>'+(c.v?fm(c.v*4):'n/a')+'</b></span></div>'+
+  '<div class="bar">'+bar+'</div><div class="legend">'+SRC.filter(function(s){return x.parts[s[0]]}).map(function(s){return'<span><i style="background:'+s[2]+'"></i>'+s[1]+' '+fm(x.parts[s[0]])+'</span>'}).join("")+'</div>'+
+  '<div class="result"><div><small>You pay per year</small><div class="big'+(x.pay<=0&&c.v?' ok':'')+'">'+(!c.v?'n/a':x.pay<=0?(x.pay<0?'Full ride + '+fm(-x.pay):'Full ride'):fm(x.pay))+'</div></div><div style="text-align:right"><small>Over 4 years</small><div style="font-weight:800;font-size:18px">'+(!c.v?'n/a':x.pay<=0?'$0':fm(x.pay*4))+'</div></div></div>'+
+  '<div class="rows">'+
+   '<div class="src'+(na?' off':'')+'"><h4><i style="background:var(--c1)"></i>1. Athletic scholarship</h4><p>'+(na?(r[0]==="DIII"?'D3 schools can\'t give athletic scholarships. Stack the other five.':'This conference doesn\'t give athletic scholarships. Stack the other five.'):'Ask the coach for the exact amount. Pick a share of the cost or type the dollar amount.')+'</p>'+(na?'':'<div class="q">'+pctBtns+'</div>'+money("ath",it.athPct!=null?"":it.ath))+'</div>'+
+   '<div class="src"><h4><i style="background:var(--c2)"></i>2. Academic / merit</h4><p>Free money for grades and test scores. <a target="_blank" rel="noopener" href="https://www.google.com/search?q='+q(r[1]+" merit scholarships incoming freshmen")+'">Find their merit scholarships ↗</a></p>'+meritHint(r)+money("merit",it.merit)+'</div>'+
+   '<div class="src"><h4><i style="background:var(--c3)"></i>3. High school outside</h4><p>Set once in Step 1: <b>'+fm(num(S.hs))+'</b>/yr. Ask your counselor for the local list.</p></div>'+
+   '<div class="src"><h4><i style="background:var(--c4)"></i>4. College outside</h4><p>Memorial and donor awards most students never apply for. <a target="_blank" rel="noopener" href="https://www.google.com/search?q='+q(r[1]+" foundation scholarships apply")+'">Find their donor scholarships ↗</a></p>'+money("col",it.col)+'</div>'+
+   '<div class="src'+(d1?'':' off')+'"><h4><i style="background:var(--c5)"></i>5. Revenue sharing</h4><p>'+(d1?'D1 schools that opted in can pay players directly. Ask the coach what your share would be.':'Only D1 schools that opted in can pay players directly. Not available at this level.')+'</p>'+(d1?money("rev",it.rev):'')+'</div>'+
+   '<div class="src"><h4><i style="background:var(--c6)"></i>6. Brand deals / NIL</h4><p>Set once in Step 1: <b>'+fm(num(S.nil))+'</b>/yr. Sign up for Opendorse your first week on campus.</p></div>'+
+  '</div></div>';
+}
+function renderSchools(){
+  if(!BB){return}
+  if(!S.list.length){$("fr-schools").innerHTML='<div class="empty">Search above and add the schools on your list, including the ones that already offered.</div>';renderSum();return;}
+  $("fr-schools").innerHTML=S.list.map(card).join("");renderSum();
+}
+function refreshCard(ix){var el=document.querySelector('.fr .school[data-ix="'+ix+'"]');if(!el)return;var a=document.activeElement,k=a&&a.getAttribute&&a.getAttribute("data-k"),pos=a&&a.selectionStart;
+  var t=document.createElement("div");t.innerHTML=card(S.list[ix],ix);el.replaceWith(t.firstChild);renderSum();
+  if(k){var n=document.querySelector('.fr .school[data-ix="'+ix+'"] input[data-k="'+k+'"]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}
+
+// Step 1
+$("fr-home").innerHTML='<option value="">Pick your state</option>'+Object.keys(STATES).map(function(k){return'<option value="'+k+'">'+STATES[k]+'</option>'}).join("");
+$("fr-home").value=S.home;$("fr-gpa").value=S.gpa;$("fr-hs").value=S.hs;$("fr-nil").value=S.nil;
+$("fr-home").addEventListener("change",function(e){S.home=e.target.value;save();renderSchools()});
+["gpa","hs","nil"].forEach(function(k){$("fr-"+k).addEventListener("input",function(e){S[k]=e.target.value;save();clearTimeout(window.__frt);window.__frt=setTimeout(renderSchools,250)})});
+
+// Step 2 search
+var LVS=["FBS","FCS","DII","DIII","NAIA","JuCo"];
+function renderLv(){$("fr-lv").innerHTML=LVS.map(function(l){return'<button type="button" class="chip'+(S.lv[l]?' on':'')+'" data-l="'+l+'">'+LVL[l]+'</button>'}).join("")}
+renderLv();
+$("fr-lv").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;var l=b.getAttribute("data-l");if(S.lv[l])delete S.lv[l];else S.lv[l]=1;save();renderLv();suggest()});
+var hi=-1,cur=[];
+function suggest(){
+  var q=$("fr-q").value.trim().toLowerCase(),box=$("fr-sugg");
+  if(!BB||q.length<2){box.classList.remove("on");return}
+  var anyLv=Object.keys(S.lv).length,have={};S.list.forEach(function(it){have[it.i]=1});
+  cur=[];for(var i=0;i<BB.s.length&&cur.length<12;i++){var r=BB.s[i];if(have[i])continue;if(anyLv&&!S.lv[r[0]])continue;var h=(r[1]+" "+r[4]+" "+r[3]+" "+(STATES[r[3]]||"")+" "+(r[2]||"")).toLowerCase();if(h.indexOf(q)>=0)cur.push(i)}
+  hi=cur.length?0:-1;
+  box.innerHTML=cur.length?cur.map(function(i,k){var r=BB.s[i];return'<button type="button" data-add="'+i+'" class="'+(k===hi?'hi':'')+'">'+esc(r[1])+'<span>'+LVL[r[0]]+' · '+esc(r[3])+'</span></button>'}).join(""):'<div style="padding:12px;color:var(--muted);font-size:14px">No schools match.</div>';
+  box.classList.add("on");
+}
+function add(i){if(S.list.length>=12){alertMax();return}S.list.push({i:i,athPct:null,ath:"",merit:"",col:"",rev:""});save();$("fr-q").value="";$("fr-sugg").classList.remove("on");renderSchools();
+  var el=document.querySelector('.fr .school[data-ix="'+(S.list.length-1)+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function alertMax(){$("fr-sugg").innerHTML='<div style="padding:12px;color:var(--muted);font-size:14px">That\'s 12 schools. Remove one to add another.</div>';$("fr-sugg").classList.add("on")}
+$("fr-q").addEventListener("input",suggest);
+$("fr-q").addEventListener("keydown",function(e){if(!cur.length)return;if(e.key==="ArrowDown"){hi=Math.min(hi+1,cur.length-1);e.preventDefault();}else if(e.key==="ArrowUp"){hi=Math.max(hi-1,0);e.preventDefault();}else if(e.key==="Enter"){if(hi>=0)add(cur[hi]);e.preventDefault();return}else return;
+  Array.prototype.forEach.call($("fr-sugg").children,function(b,k){b.classList.toggle("hi",k===hi)})});
+$("fr-sugg").addEventListener("mousedown",function(e){var b=e.target.closest("[data-add]");if(b){e.preventDefault();add(+b.getAttribute("data-add"))}});
+document.addEventListener("click",function(e){if(!e.target.closest(".fr .search"))$("fr-sugg").classList.remove("on")});
+
+// School cards
+$("fr-schools").addEventListener("click",function(e){
+  var rm=e.target.closest("[data-rm]");if(rm){S.list.splice(+rm.getAttribute("data-rm"),1);save();renderSchools();return}
+  var b=e.target.closest('button[data-k="athPct"]');if(b){var sc=b.closest(".school"),ix=+sc.getAttribute("data-ix"),v=+b.getAttribute("data-v");var it=S.list[ix];it.athPct=(it.athPct===v?null:v);if(it.athPct!=null)it.ath="";save();refreshCard(ix)}
+});
+$("fr-schools").addEventListener("input",function(e){var k=e.target.getAttribute("data-k");if(!k)return;var sc=e.target.closest(".school"),ix=+sc.getAttribute("data-ix"),it=S.list[ix];it[k]=e.target.value;if(k==="ath")it.athPct=null;save();
+  clearTimeout(window.__frc);window.__frc=setTimeout(function(){refreshCard(ix)},300)});
+
+// Load the Big Board (same site)
+function boot(j){BB=j;S.list=S.list.filter(function(it){return BB.s[it.i]});renderSchools()}
+if(window.__FR_TEST_BB){boot(window.__FR_TEST_BB)}else{
+fetch("/big-board",{cache:"force-cache"}).then(function(r){return r.text()}).then(function(t){
+  var m=t.match(/DATA_B64\s*=\s*["'`]([^"'`]+)["'`]/);if(!m)throw 0;
+  var b=atob(m[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}).then(function(j){boot(JSON.parse(j))}).catch(function(){$("fr-schools").innerHTML='<div class="empty">Couldn\'t load the school list. Refresh to try again.</div>'});}
+})();
+</script>
