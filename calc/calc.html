@@ -227,7 +227,8 @@ function suggest(){
   var q=nz($("fr-q").value),box=$("fr-sugg"),qt=q.split(" ").filter(Boolean);
   if(!BB||q.length<2){box.classList.remove("on");return}
   var anyLv=Object.keys(S.lv).length,have={};S.list.forEach(function(it){have[it.i]=1});
-  cur=[];for(var i=0;i<BB.s.length&&cur.length<12;i++){var r=BB.s[i];if(have[i])continue;if(anyLv&&!S.lv[r[0]])continue;var h=" "+nz(r[1]+" "+r[4]+" "+r[3]+" "+(STATES[r[3]]||"")+" "+(r[2]||""))+" ";if(qt.every(function(t){return h.indexOf(" "+t)>=0}))cur.push(i)}
+  var hit=[];for(var i=0;i<BB.s.length;i++){var r=BB.s[i];if(have[i])continue;if(anyLv&&!S.lv[r[0]])continue;var h=" "+nz(r[1]+" "+r[4]+" "+r[3]+" "+(STATES[r[3]]||"")+" "+(r[2]||""))+" ";if(!qt.every(function(t){return h.indexOf(" "+t)>=0}))continue;var nm=" "+nz(r[1])+" ";var sc=(qt.every(function(t){return nm.indexOf(" "+t)>=0})?0:2)+(nz(r[1]).indexOf(q)===0?0:1);hit.push([sc,nm.length,i])}
+  hit.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});cur=hit.slice(0,12).map(function(x){return x[2]});
   hi=cur.length?0:-1;
   box.innerHTML=cur.length?cur.map(function(i,k){var r=BB.s[i];return'<button type="button" data-add="'+i+'" class="'+(k===hi?'hi':'')+'">'+esc(r[1])+'<span>'+LVL[r[0]]+' · '+esc(r[3])+'</span></button>'}).join(""):'<div style="padding:12px;color:var(--muted);font-size:14px">No schools match.</div>';
   box.classList.add("on");
